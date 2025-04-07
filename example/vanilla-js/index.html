@@ -2,55 +2,256 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <title>Parent Tab</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AcrossTabs | Parent</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style type="text/css">
-      .margin--top {
-        margin-top: 20px;
+      :root {
+        --primary: #4361ee;
+        --success: #2ec4b6;
+        --danger: #e63946;
+        --warning: #f7b801;
+        --info: #3d5a80;
+        --gray-100: #f8f9fa;
+        --gray-200: #e9ecef;
+        --gray-300: #dee2e6;
+        --gray-400: #ced4da;
+        --gray-500: #adb5bd;
+        --gray-600: #6c757d;
+        --gray-700: #495057;
+        --gray-800: #343a40;
+        --gray-900: #212529;
+        --radius: 8px;
+        --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
       }
-      .margin--half-left {
-        margin-left: 10px;
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
       }
-      .list-item {
-        background: #efefef;
+
+      body {
+        font-family: 'Inter', sans-serif;
+        line-height: 1.5;
+        color: var(--gray-800);
+        background-color: var(--gray-100);
         padding: 20px;
       }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .header {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        background: linear-gradient(135deg, #4361ee 0%, #3a0ca3 100%);
+        border-radius: var(--radius);
+        padding: 2rem;
+        color: white;
+        margin-bottom: 2rem;
+        text-align: center;
+        box-shadow: var(--shadow);
+      }
+
+      .header img {
+        width: 80px;
+        height: 80px;
+        margin-bottom: 1rem;
+      }
+
+      .header h1 {
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+      }
+
+      .header p {
+        font-size: 1.1rem;
+        opacity: 0.9;
+      }
+
       .btn {
-        min-width: 70px;
-        height: 34px;
-        background: #61bdff;
-        border: 0;
-        color: #fff;
-        font-size: 15px;
+        display: inline-block;
+        font-weight: 500;
+        text-align: center;
+        cursor: pointer;
+        padding: 0.75rem 1.5rem;
+        font-size: 1rem;
+        border-radius: var(--radius);
+        border: none;
+        transition: all 0.2s ease;
+        color: white;
       }
-      .btn--success {
-        background: #30b986;
+
+      .btn-primary {
+        background-color: var(--primary);
       }
-      .btn--danger {
-        background: #e86a6a;
+
+      .btn-primary:hover {
+        background-color: #3651d4;
+        transform: translateY(-2px);
       }
-      .text--success {
-        color: #30b986;
+
+      .btn-success {
+        background-color: var(--success);
       }
-      .text--danger {
-        color: #e86a6a;
+
+      .btn-success:hover {
+        background-color: #25a598;
+        transform: translateY(-2px);
       }
-      .text--info {
-        color: #968d15;
+
+      .btn-danger {
+        background-color: var(--danger);
       }
-      h3 {
-        color: #777;
+
+      .btn-danger:hover {
+        background-color: #d62839;
+        transform: translateY(-2px);
+      }
+
+      .btn-full {
+        width: 100%;
+      }
+
+      .btn-group {
+        display: flex;
+        gap: 1rem;
+        margin-top: 1.5rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .card {
+        background-color: white;
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 1.5rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .card-title {
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: var(--gray-700);
+        margin-bottom: 1rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 1px solid var(--gray-200);
+      }
+
+      .two-column {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.5rem;
+      }
+
+      .tab-list {
+        list-style: none;
+      }
+
+      .tab-item {
+        background-color: var(--gray-100);
+        border-radius: var(--radius);
+        padding: 1rem;
+        margin-bottom: 1rem;
+      }
+
+      .tab-row {
+        margin-bottom: 0.5rem;
+      }
+
+      .tab-label {
+        font-weight: 500;
+        margin-right: 0.5rem;
+      }
+
+      .text-info {
+        color: var(--info);
+        font-weight: 600;
+      }
+
+      .text-success {
+        color: var(--success);
+        font-weight: 600;
+      }
+
+      .text-danger {
+        color: var(--danger);
+        font-weight: 600;
+      }
+
+      .tab-actions {
+        display: flex;
+        gap: 0.5rem;
+        margin-top: 0.75rem;
+      }
+
+      .message-list {
+        list-style: none;
+      }
+
+      .message-item {
+        padding: 0.75rem;
+        border-bottom: 1px solid var(--gray-200);
+      }
+
+      .message-item:last-child {
+        border-bottom: none;
+      }
+
+      .badge {
+        display: inline-block;
+        padding: 0.25rem 0.5rem;
+        border-radius: 999px;
+        font-size: 0.875rem;
+        font-weight: 500;
+      }
+
+      .badge-open {
+        background-color: rgba(46, 196, 182, 0.1);
+        color: var(--success);
+      }
+
+      .badge-closed {
+        background-color: rgba(230, 57, 70, 0.1);
+        color: var(--danger);
+      }
+
+      .badge-active {
+        background-color: rgba(67, 97, 238, 0.1);
+        color: var(--primary);
+      }
+
+      .github-corner {
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 80px;
+        height: 80px;
+        color: white;
+      }
+
+      @media (max-width: 768px) {
+        .two-column {
+          grid-template-columns: 1fr;
+        }
+        
+        .btn-group {
+          flex-direction: column;
+        }
       }
     </style>
     <script type="text/javascript" src="../../dist/across-tabs.js"></script>
   </head>
   <body>
-    <a href="https://github.com/wingify/across-tabs" class="github-corner" title="Fork me on Github"
-      ><svg
-        width="80"
-        height="80"
-        viewBox="0 0 250 250"
-        style="fill:rgb(57, 107, 171); color:#fff; position: absolute; top: 0; border: 0; right: 0;"
-      >
+    <a href="https://github.com/wingify/across-tabs" class="github-corner" title="Fork me on Github">
+      <svg width="80" height="80" viewBox="0 0 250 250" style="fill:var(--primary); color:#fff; position: absolute; top: 0; border: 0; right: 0;">
         <path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path>
         <path
           d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2"
@@ -62,48 +263,48 @@
           d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z"
           fill="currentColor"
           class="octo-body"
-        ></path></svg
-    ></a>
-    <div id="example-container">
-      <div id="header" style="text-align: center; background-color: #eff6ff;">
-        <img style="display: inline-block; vertical-align: middle;" src="../across-tabs.png" width="100" height="100" />
-        <div style="display: inline-block; vertical-align: middle;">
-          <h1 style="color: #396bab">AcrossTabs</h1>
-        </div>
-        <div style="padding: 10px;color: #364e92;font-size: 18px;">
-          Easy communication between cross-origin browser tabs
-        </div>
+        ></path>
+      </svg>
+    </a>
+    
+    <div class="container">
+      <div class="header">
+        <img src="../across-tabs.png" alt="AcrossTabs Logo" />
+        <h1>AcrossTabs</h1>
+        <p>Easy communication between cross-origin browser tabs</p>
       </div>
-      <!-- Disable until post message received -->
-      <button style="margin-top: 20px;width: 100%;" id="btn" class="btn" data-tab-opener="yea" onclick="openNewTab()">
+      
+      <button id="btn" class="btn btn-primary btn-full" data-tab-opener="yea" onclick="openNewTab()">
         Open A New Tab
       </button>
-      <!-- enable if any tab is open -->
-
-      <div style="margin-top:20px;" id="btn-group"></div>
-
-      <!-- <div>All tabs Info Below</div> -->
-      <div id="tabs-list" style="display:none;width:48%;">
-        <div>
-          <h3 class="margin--top">List of All Tabs:</h3>
-          <div id="all-tabs-list" class="list-item"></div>
-
-          <h3 class="margin--top">List of All Active Tabs:</h3>
-          <div id="opened-tabs-list" class="list-item"></div>
-
-          <h3 class="margin--top">List of All Closed Tabs:</h3>
-          <div id="closed-tabs-list" class="list-item"></div>
+      
+      <div id="btn-group" class="btn-group"></div>
+      
+      <div class="two-column" id="main-content" style="display:none;">
+        <div id="tabs-section">
+          <div class="card">
+            <h3 class="card-title">All Tabs</h3>
+            <div id="all-tabs-list" class="tab-list"></div>
+          </div>
+          
+          <div class="card">
+            <h3 class="card-title">Active Tabs</h3>
+            <div id="opened-tabs-list" class="tab-list"></div>
+          </div>
+          
+          <div class="card">
+            <h3 class="card-title">Closed Tabs</h3>
+            <div id="closed-tabs-list" class="tab-list"></div>
+          </div>
+        </div>
+        
+        <div id="pm-section" class="card">
+          <h3 class="card-title">Messages</h3>
+          <div id="pm-list" class="message-list"></div>
         </div>
       </div>
-
-      <div
-        id="pm-section"
-        style="margin-top:60px;display:none;width:48%; float:right;background: #efefef;padding: 20px;"
-      >
-        <h3>All Post Messages Info Below</h3>
-        <div id="pm-list"></div>
-      </div>
     </div>
+    
     <script src="app.js"></script>
   </body>
 </html>

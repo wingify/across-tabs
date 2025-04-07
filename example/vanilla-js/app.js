@@ -13,164 +13,169 @@ function openNewTab(ev) {
   };
   parent.openNewTab(config);
 }
+
 function closeAllTabs() {
   parent.closeAllTabs();
   showList();
 }
+
 function closeTab(id) {
   parent.closeTab(id);
   showList();
 }
-function broadCastTo(tab) {
-  parent.broadCastTo(tab, 'Yo! Message from parent!!');
+
+function broadCastTo(id) {
+  parent.broadCastTo(id, 'Message from parent to tab: ' + id);
 }
+
 function broadCastAll() {
-  parent.broadCastAll('Yo! Broadcasted Message from parent to ALL!');
+  parent.broadCastAll('Broadcasted message from parent to ALL tabs');
 }
+
 function showPMList() {
   var list = '';
-  for (var i = 0; i < postMessageEvents.length; i++) {
-    var msg;
-    if (postMessageEvents[i].type === 'custom') {
-      msg = 'Tab: <strong>' + postMessageEvents[i].id + '</strong> sent: ' + postMessageEvents[i].msg;
-    } else if (postMessageEvents[i].type === 'open') {
-      msg = 'Tab: <strong>' + postMessageEvents[i].id + '</strong> opened';
-    } else if (postMessageEvents[i].type === 'close') {
-      msg = 'Tab: <strong>' + postMessageEvents[i].id + '</strong> closed';
+  
+  for (var i = postMessageEvents.length - 1; i >= 0; i--) {
+    var event = postMessageEvents[i];
+    var badge, message;
+    
+    if (event.type === 'custom') {
+      badge = '<span class="badge badge-active">Message</span>';
+      message = '<strong>' + event.id + '</strong>: ' + event.msg;
+    } else if (event.type === 'open') {
+      badge = '<span class="badge badge-open">Opened</span>';
+      message = '<strong>' + event.id + '</strong> (' + event.windowName + ')';
+    } else if (event.type === 'close') {
+      badge = '<span class="badge badge-closed">Closed</span>';
+      message = '<strong>' + event.id + '</strong> (' + event.windowName + ')';
     }
-    list += '<li>' + '<span>' + msg + '</span>' + '</li>';
+    
+    list += '<div class="message-item">' + badge + ' ' + message + '</div>';
   }
 
-  document.getElementById('pm-list').innerHTML = list;
+  document.getElementById('pm-list').innerHTML = list || '<div class="message-item">No messages yet</div>';
 }
+
 function onChildDisconnect(data) {
   data.type = 'close';
   postMessageEvents.push(data);
   showPMList();
 }
+
 function onHandshakeCallback(data) {
   data.type = 'open';
   postMessageEvents.push(data);
   showPMList();
 }
+
 function onChildCommunication(data) {
   data.type = 'custom';
   postMessageEvents.push(data);
   showPMList();
 }
-function showList() {
-  // if (!newTab) { return; }
 
+function showList() {
   (allTabs = parent.getAllTabs()), (openedTabs = parent.getOpenedTabs()), (closedTabs = parent.getClosedTabs());
 
-  if (allTabs) {
-    document.getElementById('tabs-list').style.display = 'inline-block';
-    document.getElementById('pm-section').style.display = 'inline-block';
+  const mainContent = document.getElementById('main-content');
+  
+  if (allTabs && allTabs.length > 0) {
+    mainContent.style.display = 'grid';
   } else {
-    document.getElementById('tabs-list').style.display = 'none';
-    document.getElementById('pm-section').style.display = 'none';
+    mainContent.style.display = 'none';
   }
 
   var allTabsList = '',
     openedTabsList = '',
     closedTabsList = '',
-    btnGroup;
+    btnGroup = '';
 
-  for (var i = 0; i < allTabs.length; i++) {
-    var tab = allTabs[i];
-    allTabsList +=
-      '<li>' +
-      '<div>' +
-      '<span>name: </span>' +
-      '<strong class="text--info">' +
-      tab.windowName +
-      '</strong>' +
-      '</div>' +
-      '<div>' +
-      '<span>id: </span>' +
-      '<strong class="text--info">' +
-      tab.id +
-      '</strong>' +
-      '</div>' +
-      '<div>' +
-      '<span>status: </span>' +
-      '<strong class="text--info">' +
-      tab.status +
-      '</strong>' +
-      '</div>' +
-      '</li>';
+  // Generate all tabs list
+  if (allTabs.length > 0) {
+    for (var i = 0; i < allTabs.length; i++) {
+      var tab = allTabs[i];
+      var statusBadge = tab.status === 'open' ? 
+        '<span class="badge badge-open">Open</span>' : 
+        '<span class="badge badge-closed">Closed</span>';
+        
+      allTabsList += `
+        <div class="tab-item">
+          <div class="tab-row">
+            <span class="tab-label">Name:</span>
+            <span class="text-info">${tab.windowName}</span>
+          </div>
+          <div class="tab-row">
+            <span class="tab-label">ID:</span>
+            <span class="text-info">${tab.id}</span>
+          </div>
+          <div class="tab-row">
+            <span class="tab-label">Status:</span>
+            ${statusBadge}
+          </div>
+        </div>
+      `;
+    }
+  } else {
+    allTabsList = '<div class="tab-item">No tabs found.</div>';
   }
 
-  for (var i = 0; i < openedTabs.length; i++) {
-    var tab = openedTabs[i];
-    openedTabsList +=
-      '<li>' +
-      '<div>' +
-      '<span>name: </span>' +
-      '<strong class="text--info">' +
-      tab.windowName +
-      '</strong>' +
-      '</div>' +
-      '<div>' +
-      '<span>id: </span>' +
-      '<strong class="text--info">' +
-      tab.id +
-      '</strong>' +
-      '</div>' +
-      '<div>' +
-      '<span>status: </span>' +
-      '<strong class="text--info">' +
-      tab.status +
-      '</strong>' +
-      '</div>' +
-      '<button class="btn btn--success" onclick="broadCastTo(\'' +
-      tab.id +
-      "', 'Yo! Message from parent!')\">Send Message</button>" +
-      '<button class="btn btn--danger margin--half-left" onclick="closeTab(\'' +
-      tab.id +
-      '\')">Close me</button>' +
-      '</li>';
+  // Generate opened tabs list
+  if (openedTabs.length > 0) {
+    for (var i = 0; i < openedTabs.length; i++) {
+      var tab = openedTabs[i];
+      openedTabsList += `
+        <div class="tab-item">
+          <div class="tab-row">
+            <span class="tab-label">Name:</span>
+            <span class="text-info">${tab.windowName}</span>
+          </div>
+          <div class="tab-row">
+            <span class="tab-label">ID:</span>
+            <span class="text-info">${tab.id}</span>
+          </div>
+          <div class="tab-actions">
+            <button class="btn btn-success" onclick="broadCastTo('${tab.id}')">
+              Send Message
+            </button>
+            <button class="btn btn-danger" onclick="closeTab('${tab.id}')">
+              Close Tab
+            </button>
+          </div>
+        </div>
+      `;
+    }
+    
+    btnGroup = `
+      <button class="btn btn-success" onclick="broadCastAll()">Send To All Tabs</button>
+      <button class="btn btn-danger" onclick="closeAllTabs()">Close All Tabs</button>
+    `;
+  } else {
+    openedTabsList = '<div class="tab-item">No opened tabs found.</div>';
   }
 
-  for (var i = 0; i < closedTabs.length; i++) {
-    var tab = closedTabs[i];
-    closedTabsList +=
-      '<li>' +
-      '<div>' +
-      '<span>name: </span>' +
-      '<strong class="text--info">' +
-      tab.windowName +
-      '</strong>' +
-      '</div>' +
-      '<div>' +
-      '<span>id: </span>' +
-      '<strong class="text--info">' +
-      tab.id +
-      '</strong>' +
-      '</div>' +
-      '<div>' +
-      '<span>status: </span>' +
-      '<strong class="text--info">' +
-      tab.status +
-      '</strong>' +
-      '</div>' +
-      '</li>';
-  }
-
-  btnGroup =
-    '' +
-    '<button class="btn btn--success" style="width:15%;" onclick="broadCastAll()">Send To All</button>' +
-    '<button class="btn btn--danger" style="width:15%;float:right;" onclick="closeAllTabs()">Close All</button>';
-
-  if (!allTabsList) {
-    allTabsList = 'No tab found.';
-  }
-  if (!openedTabsList) {
-    openedTabsList = 'No opened tab found.';
-    btnGroup = ''; // dont show generic btns
-  }
-  if (!closedTabsList) {
-    closedTabsList = "There's no closed tab.";
+  // Generate closed tabs list
+  if (closedTabs.length > 0) {
+    for (var i = 0; i < closedTabs.length; i++) {
+      var tab = closedTabs[i];
+      closedTabsList += `
+        <div class="tab-item">
+          <div class="tab-row">
+            <span class="tab-label">Name:</span>
+            <span class="text-info">${tab.windowName}</span>
+          </div>
+          <div class="tab-row">
+            <span class="tab-label">ID:</span>
+            <span class="text-info">${tab.id}</span>
+          </div>
+          <div class="tab-row">
+            <span class="tab-label">Status:</span>
+            <span class="badge badge-closed">Closed</span>
+          </div>
+        </div>
+      `;
+    }
+  } else {
+    closedTabsList = '<div class="tab-item">No closed tabs.</div>';
   }
 
   document.getElementById('all-tabs-list').innerHTML = allTabsList;

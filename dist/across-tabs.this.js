@@ -1,6 +1,6 @@
 /*!
  * 
- * across-tabs "1.3.1"
+ * across-tabs "1.4.0"
  * https://github.com/wingify/across-tabs
  * MIT licensed
  * 
